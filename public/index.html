@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Nexus Weather - Advanced weather forecasting with AI predictions and real-time data">
+    <title>Nexus Weather | Futuristic Weather Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Roboto:wght@300;400;500&display=swap">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="/icons/icon-192x192.png">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png">
+</head>
+<body>
+    <div class="neon-circle"></div>
+    <div class="neon-circle-2"></div>
+    <div class="container">
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-cloud-sun"></i>
+                    <h1>Weather<span>Pro</span></h1>
+                </div>
+                <div class="search-container glass">
+                    <div class="search-wrapper">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" id="location-input" placeholder="Search city or coordinates..." aria-label="Search location">
+                        <div class="search-buttons">
+                            <button id="search-btn" class="glow-on-hover" title="Search" aria-label="Search">
+                                <i class="fas fa-rocket"></i>
+                            </button>
+                            <button id="location-btn" class="btn btn-icon" title="Use current location" aria-label="Use current location">
+                                <i class="fas fa-location-arrow"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="quick-locations">
+                        <button class="quick-location" data-city="Tokyo">Tokyo</button>
+                        <button class="quick-location" data-city="New York">New York</button>
+                        <button class="quick-location" data-city="London">London</button>
+                        <button class="quick-location" data-city="Sydney">Sydney</button>
+                    </div>
+                </div>
+                <div class="app-controls">
+                    <button id="theme-btn" class="control-btn" title="Toggle theme">
+                        <i class="fas fa-moon"></i>
+                        <span>Theme</span>
+                    </button>
+                    <button id="settings-btn" class="control-btn" title="Settings">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </button>
+                    <button id="fullscreen-btn" class="control-btn" title="Toggle fullscreen">
+                        <i class="fas fa-expand"></i>
+                        <span>Fullscreen</span>
+                    </button>
+                </div>
+                <!-- Settings Panel -->
+                <div id="settings-panel" class="settings-panel glass">
+                    <div class="settings-header">
+                        <h3>Settings</h3>
+                        <button id="close-settings" class="close-btn" title="Close settings" aria-label="Close settings">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="settings-content">
+                        <div class="setting-group">
+                            <h4>Units</h4>
+                            <div class="setting-option">
+                                <label>
+                                    <input type="radio" name="temperature-unit" value="celsius" checked>
+                                    Celsius (°C)
+                                </label>
+                                <label>
+                                    <input type="radio" name="temperature-unit" value="fahrenheit">
+                                    Fahrenheit (°F)
+                                </label>
+                            </div>
+                            <div class="setting-option">
+                                <label>
+                                    <input type="radio" name="speed-unit" value="kmh" checked>
+                                    km/h
+                                </label>
+                                <label>
+                                    <input type="radio" name="speed-unit" value="mph">
+                                    mph
+                                </label>
+                            </div>
+                        </div>
+                        <div class="setting-group">
+                            <h4>Appearance</h4>
+                            <div class="setting-option">
+                                <label>
+                                    <input type="checkbox" id="dark-mode-toggle" checked>
+                                    Dark Mode
+                                </label>
+                            </div>
+                            <div class="setting-option">
+                                <label>
+                                    <input type="checkbox" id="animations-toggle" checked>
+                                    Enable Animations
+                                </label>
+                            </div>
+                        </div>
+                        <div class="setting-group">
+                            <h4>Notifications</h4>
+                            <div class="setting-option">
+                                <label>
+                                    <input type="checkbox" id="notifications-toggle">
+                                    Enable Notifications
+                                </label>
+                            </div>
+                            <div class="setting-option">
+                                <label>
+                                    <input type="checkbox" id="alerts-toggle" checked>
+                                    Weather Alerts
+                                </label>
+                            </div>
+                        </div>
+                        <div class="setting-actions">
+                            <button id="reset-settings" class="btn btn-secondary">Reset to Defaults</button>
+                            <button id="save-settings" class="btn btn-primary">Save Changes</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <main class="main-content">
+            <div class="weather-dashboard">
+                <section class="weather-overview">
+                    <div class="weather-container glass">
+                        <div class="weather-header">
+                            <h1 id="location">--</h1>
+                            <div class="location-actions">
+                                <button id="save-location" class="icon-btn" title="Save location" aria-label="Save location">
+                                    <i class="far fa-bookmark"></i>
+                                </button>
+                                <button id="refresh-weather" class="icon-btn" title="Refresh data" aria-label="Refresh weather data">
+                                    <i class="fas fa-sync-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="date" class="current-time">--</div>
+                        <div class="weather-main">
+                            <div class="weather-visual">
+                                <div class="weather-icon-container">
+                                    <div class="pulse-effect"></div>
+                                    <img id="weather-icon" src="" alt="Weather icon" class="weather-icon">
+                                </div>
+                                <div class="temperature-container">
+                                    <span id="temperature" class="temperature">--</span>
+                                    <span class="temperature-unit">°C</span>
+                                    <button id="toggle-unit" class="unit-toggle" aria-label="Toggle temperature unit">°C/°F</button>
+                                </div>
+                                <div id="description" class="weather-description">--</div>
+                            </div>
+                            <div class="weather-stats">
+                                <div class="stat-card">
+                                    <i class="fas fa-temperature-low"></i>
+                                    <div class="stat-value" id="feels-like">--°C</div>
+                                    <div class="stat-label">Feels Like</div>
+                                </div>
+                                <div class="stat-card">
+                                    <i class="fas fa-tint"></i>
+                                    <div class="stat-value" id="humidity">--%</div>
+                                    <div class="stat-label">Humidity</div>
+                                </div>
+                                <div class="stat-card">
+                                    <i class="fas fa-wind"></i>
+                                    <div class="stat-value" id="wind">-- km/h</div>
+                                    <div class="stat-label">Wind</div>
+                                </div>
+                                <div class="stat-card">
+                                    <i class="fas fa-tachometer-alt"></i>
+                                    <div class="stat-value" id="pressure">-- hPa</div>
+                                    <div class="stat-label">Pressure</div>
+                                </div>
+                                <div class="stat-card">
+                                    <i class="fas fa-eye"></i>
+                                    <div class="stat-value" id="visibility">-- km</div>
+                                    <div class="stat-label">Visibility</div>
+                                </div>
+                                <div class="stat-card">
+                                    <i class="fas fa-cloud-rain"></i>
+                                    <div class="stat-value" id="precipitation">-- mm</div>
+                                    <div class="stat-label">Precip.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="forecast-section">
+                    <div class="forecast-container glass">
+                        <div class="section-header">
+                            <h2><i class="fas fa-calendar-alt"></i> 5-Day Forecast</h2>
+                            <div class="view-options">
+                                <button class="view-option active" data-view="daily">Daily</button>
+                                <button class="view-option" data-view="hourly">Hourly</button>
+                            </div>
+                        </div>
+                        <div id="forecast-container" class="forecast-cards">
+                            <!-- Forecast items will be added here dynamically -->
+                        </div>
+                        <div id="hourly-forecast" class="hourly-forecast">
+                            <div class="hourly-scroll-container">
+                                <!-- Hourly forecast items will be added here dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="map-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-map-marked-alt"></i> Location Map</h3>
+                        <div class="map-controls">
+                            <button id="map-type-btn" class="map-control-btn" title="Change map type">
+                                <i class="fas fa-layer-group"></i>
+                            </button>
+                            <button id="map-refresh-btn" class="map-control-btn" title="Refresh map">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="map-container" id="map"></div>
+                </section>
+            </div>
+        </main>
+        <footer class="app-footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>WeatherPro</h4>
+                    <p>Providing accurate weather forecasts worldwide</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#" id="about-link">About</a></li>
+                        <li><a href="#" id="privacy-link">Privacy Policy</a></li>
+                        <li><a href="#" id="terms-link">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 WeatherPro. All rights reserved.</p>
+                <p>Data provided by <a href="https://openweathermap.org/" target="_blank" rel="noopener noreferrer">OpenWeatherMap</a></p>
+            </div>
+        </footer>
+    </div>
+    <!-- Toast Notifications -->
+    <div id="toast-container">
+        <div id="toast" class="toast"></div>
+    </div>
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="loading-content">
+            <div class="loading-spinner">
+                <div class="spinner-inner"></div>
+            </div>
+            <div class="loading-text">Loading Weather Data...</div>
+            <div class="loading-progress">
+                <div class="progress-bar"></div>
+            </div>
+        </div>
+    </div>
+    <!-- PWA Install Prompt -->
+    <div id="install-prompt" class="install-prompt glass">
+        <div class="install-content">
+            <div class="install-icon">
+                <i class="fas fa-cloud-sun"></i>
+            </div>
+            <div class="install-text">
+                <h3>Install Weather App</h3>
+                <p>Add to your home screen for faster access and offline use.</p>
+            </div>
+            <div class="install-buttons">
+                <button id="install-cancel" class="btn btn-secondary">Not Now</button>
+                <button id="install-confirm" class="btn btn-primary">Install</button>
+            </div>
+        </div>
+    </div>
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+    <script src="js/app.js" type="module"></script>
+</body>
+</html>
